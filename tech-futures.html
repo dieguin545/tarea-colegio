@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tecnologías del Futuro</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ai: #00FFB2;
+    --vr: #FF6BFF;
+    --qc: #FFD600;
+    --rb: #FF4D4D;
+    --dark: #080C10;
+    --surface: #0F1419;
+    --surface2: #161D25;
+    --text: #E8EDF2;
+    --muted: #6B7A8D;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--ai);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: background 0.3s, transform 0.15s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.3);
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.12s ease-out;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8,12,16,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--ai); }
+  .nav-links { display: flex; gap: 0.3rem; }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+  .nav-links a.ai-link:hover { color: var(--ai); }
+  .nav-links a.vr-link:hover { color: var(--vr); }
+  .nav-links a.qc-link:hover { color: var(--qc); }
+  .nav-links a.rb-link:hover { color: var(--rb); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 2rem 4rem;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 40%, transparent 100%);
+  }
+
+  .hero-orbs {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: drift 12s ease-in-out infinite;
+  }
+  .orb-1 { width: 500px; height: 500px; top: -100px; left: -100px; background: rgba(0,255,178,0.08); animation-delay: 0s; }
+  .orb-2 { width: 400px; height: 400px; top: 20%; right: -80px; background: rgba(255,107,255,0.08); animation-delay: -4s; }
+  .orb-3 { width: 350px; height: 350px; bottom: -80px; left: 30%; background: rgba(255,214,0,0.06); animation-delay: -8s; }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(30px,-20px) scale(1.05); }
+    66% { transform: translate(-20px,30px) scale(0.95); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,255,178,0.08);
+    border: 1px solid rgba(0,255,178,0.2);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ai);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--ai);
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.95;
+    text-align: center;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+  .hero-title .line-1 { display: block; color: var(--text); }
+  .hero-title .line-2 {
+    display: block;
+    background: linear-gradient(90deg, var(--ai), var(--vr), var(--qc));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    color: var(--muted);
+    text-align: center;
+    max-width: 560px;
+    line-height: 1.7;
+    font-weight: 300;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-chips {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+  .chip {
+    padding: 0.55rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+  }
+  .chip-ai { border: 1px solid rgba(0,255,178,0.3); color: var(--ai); background: rgba(0,255,178,0.05); }
+  .chip-vr { border: 1px solid rgba(255,107,255,0.3); color: var(--vr); background: rgba(255,107,255,0.05); }
+  .chip-qc { border: 1px solid rgba(255,214,0,0.3); color: var(--qc); background: rgba(255,214,0,0.05); }
+  .chip-rb { border: 1px solid rgba(255,77,77,0.3); color: var(--rb); background: rgba(255,77,77,0.05); }
+  .chip:hover { transform: translateY(-2px); filter: brightness(1.2); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fadeUp 0.8s ease 0.5s both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    animation: scrollAnim 2s ease infinite;
+  }
+  @keyframes scrollAnim {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    padding: 1.5rem 3rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 1rem;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 7rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 700px;
+  }
+
+  .section-desc {
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* AI SECTION */
+  #ai { border-top: 1px solid var(--border); }
+  .ai-tag { color: var(--ai); }
+  .ai-tag::before { background: var(--ai); }
+
+  .ai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  /* INTERACTIVE PANELS */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+  }
+  .panel:hover { border-color: rgba(255,255,255,0.15); }
+
+  .panel-ai::before { background: linear-gradient(90deg, transparent, var(--ai), transparent); }
+  .panel-vr::before { background: linear-gradient(90deg, transparent, var(--vr), transparent); }
+  .panel-qc::before { background: linear-gradient(90deg, transparent, var(--qc), transparent); }
+  .panel-rb::before { background: linear-gradient(90deg, transparent, var(--rb), transparent); }
+
+  .panel h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* SLIDERS */
+  .slider-group {
+    margin-bottom: 1.5rem;
+  }
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 0.6rem;
+    color: var(--muted);
+  }
+  .slider-label span:last-child {
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.1);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.15s;
+    box-shadow: 0 0 12px currentColor;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.3);
+  }
+
+  .slider-ai { accent-color: var(--ai); }
+  .slider-ai::-webkit-slider-thumb { background: var(--ai); }
+  .slider-vr { accent-color: var(--vr); }
+  .slider-vr::-webkit-slider-thumb { background: var(--vr); }
+  .slider-qc { accent-color: var(--qc); }
+  .slider-qc::-webkit-slider-thumb { background: var(--qc); }
+  .slider-rb { accent-color: var(--rb); }
+  .slider-rb::-webkit-slider-thumb { background: var(--rb); }
+
+  .meter-bar {
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.06);
+    overflow: hidden;
+    margin-top: 0.4rem;
+  }
+  .meter-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* FEATURE LIST */
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .feature-item {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .feature-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.35rem;
+  }
+  .dot-ai { background: var(--ai); box-shadow: 0 0 8px var(--ai); }
+  .dot-vr { background: var(--vr); box-shadow: 0 0 8px var(--vr); }
+  .dot-qc { background: var(--qc); box-shadow: 0 0 8px var(--qc); }
+  .dot-rb { background: var(--rb); box-shadow: 0 0 8px var(--rb); }
+
+  /* RESULT OUTPUT */
+  .result-box {
+    margin-top: 1.5rem;
+    padding: 1.2rem;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .result-box .result-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  /* CANVAS VISUALIZATIONS */
+  canvas {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--border), transparent);
+  }
+  .timeline-item {
+    position: relative;
+    padding: 0 0 2.5rem 1.5rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.5s ease;
+  }
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -2rem;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--dark);
+  }
+  .timeline-year {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+  .timeline-text {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .timeline-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  /* CARD GRID */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .info-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.15);
+  }
+  .info-card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .info-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .info-card p {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .info-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .info-card:hover::after { transform: scaleX(1); }
+  .card-ai::after { background: var(--ai); }
+  .card-vr::after { background: var(--vr); }
+  .card-qc::after { background: var(--qc); }
+  .card-rb::after { background: var(--rb); }
+
+  /* VR SECTION */
+  #vr {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  #vr .section { max-width: 1200px; margin: 0 auto; }
+  .vr-tag { color: var(--vr); }
+  .vr-tag::before { background: var(--vr); }
+
+  .vr-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  /* QUANTUM SECTION */
+  #qc { border-top: 1px solid var(--border); }
+  .qc-tag { color: var(--qc); }
+  .qc-tag::before { background: var(--qc); }
+
+  /* ROBOTICS SECTION */
+  #rb {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  #rb .section { max-width: 1200px; margin: 0 auto; }
+  .rb-tag { color: var(--rb); }
+  .rb-tag::before { background: var(--rb); }
+
+  /* COMPARISON CHART */
+  .comparison-wrap {
+    margin-top: 2rem;
+  }
+  .comp-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .comp-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    width: 130px;
+    flex-shrink: 0;
+  }
+  .comp-bar-wrap {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .comp-bar {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s cubic-bezier(0.4,0,0.2,1);
+  }
+  .comp-val {
+    font-size: 0.78rem;
+    font-weight: 500;
+    width: 36px;
+    text-align: right;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  footer p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 0.3rem;
+    margin-bottom: 2rem;
+    background: rgba(255,255,255,0.03);
+    padding: 4px;
+    border-radius: 10px;
+    width: fit-content;
+  }
+  .tab-btn {
+    padding: 0.5rem 1.2rem;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active { background: var(--surface2); color: var(--text); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ANIMATED COUNTER */
+  .counter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .counter-item {
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .counter-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+  .counter-desc {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  /* TOGGLE SWITCH */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .toggle-row:last-child { border-bottom: none; }
+  .toggle-label { font-size: 0.85rem; color: var(--muted); }
+  .toggle {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    cursor: pointer;
+  }
+  .toggle input { display: none; }
+  .toggle-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    transition: background 0.3s;
+  }
+  .toggle input:checked + .toggle-track { background: var(--vr); }
+  .toggle-thumb {
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: white;
+    transition: transform 0.3s;
+  }
+  .toggle input:checked ~ .toggle-thumb { transform: translateX(16px); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* NEURAL VIZ */
+  #neural-canvas { border-radius: 12px; }
+
+  /* PARTICLE */
+  #particle-canvas { border-radius: 12px; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .section { padding: 4rem 1.5rem; }
+    .ai-grid, .vr-layout { grid-template-columns: 1fr; }
+    .card-grid { grid-template-columns: 1fr 1fr; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .hero-title { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TECH<span>FUTURE</span></div>
+  <div class="nav-links">
+    <a href="#ai" class="ai-link">IA</a>
+    <a href="#vr" class="vr-link">Realidad Virtual</a>
+    <a href="#qc" class="qc-link">Cuántica</a>
+    <a href="#rb" class="rb-link">Robótica</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-badge"><div class="badge-dot"></div>Exploración tecnológica 2025</div>
+  <h1 class="hero-title">
+    <span class="line-1">Tecnologías que</span>
+    <span class="line-2">redefinen el mundo</span>
+  </h1>
+  <p class="hero-sub">Explora las cuatro fronteras tecnológicas que están transformando la civilización humana: IA, Realidad Virtual, Computación Cuántica y Robótica Avanzada.</p>
+  <div class="hero-chips">
+    <a href="#ai" class="chip chip-ai">↓ Inteligencia Artificial</a>
+    <a href="#vr" class="chip chip-vr">↓ Realidad Virtual</a>
+    <a href="#qc" class="chip chip-qc">↓ Computación Cuántica</a>
+    <a href="#rb" class="chip chip-rb">↓ Robótica Avanzada</a>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num" style="color:var(--ai)" data-target="1800">0</div>
+    <div class="stat-label">Billones USD en IA para 2030</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" style="color:var(--vr)" data-target="250">0</div>
+    <div class="stat-label">Millones usuarios VR/AR</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" style="color:var(--qc)" data-target="4500">0</div>
+    <div class="stat-label">Qubits en procesadores actuales</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" style="color:var(--rb)" data-target="3500000">0</div>
+    <div class="stat-label">Robots industriales en uso</div>
+  </div>
+</div>
+
+<!-- AI SECTION -->
+<section id="ai">
+<div class="section">
+  <div class="section-header reveal">
+    <div class="section-tag ai-tag">01 — Inteligencia Artificial</div>
+    <h2 class="section-title">La mente que aprendemos a construir</h2>
+    <p class="section-desc">Los modelos de lenguaje y sistemas de IA generativa están redefiniendo qué significa pensar, crear y decidir para las máquinas.</p>
+  </div>
+
+  <div class="ai-grid">
+    <div>
+      <!-- Interactive AI panel -->
+      <div class="panel panel-ai reveal">
+        <h3>🧠 Simulador de modelo de IA</h3>
+        
+        <div class="slider-group">
+          <div class="slider-label"><span>Parámetros del modelo</span><span id="params-val">7B</span></div>
+          <input type="range" class="slider-ai" id="params" min="1" max="100" value="7" step="1">
+          <div class="meter-bar"><div class="meter-fill" id="params-bar" style="width:7%;background:var(--ai)"></div></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label"><span>Datos de entrenamiento</span><span id="data-val">500 GB</span></div>
+          <input type="range" class="slider-ai" id="data-size" min="1" max="100" value="50" step="1">
+          <div class="meter-bar"><div class="meter-fill" id="data-bar" style="width:50%;background:var(--ai)"></div></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label"><span>Épocas de entrenamiento</span><span id="epochs-val">10</span></div>
+          <input type="range" class="slider-ai" id="epochs" min="1" max="50" value="10" step="1">
+          <div class="meter-bar"><div class="meter-fill" id="epochs-bar" style="width:20%;background:var(--ai)"></div></div>
+        </div>
+
+        <div class="result-box">
+          <span class="result-val" id="ai-accuracy" style="color:var(--ai)">72.4%</span>
+          <span style="font-size:0.8rem">Precisión estimada del modelo</span>
+          <p style="margin-top:0.5rem;font-size:0.78rem" id="ai-desc">Modelo pequeño, apto para tareas de clasificación básica.</p>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="panel panel-ai reveal" style="margin-top:1.5rem">
+        <h3>📅 Hitos de la IA</h3>
+        <div class="timeline" id="ai-timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--ai)"></div>
+            <div class="timeline-year" style="color:var(--ai)">1956</div>
+            <div class="timeline-title">Nacimiento del término</div>
+            <div class="timeline-text">John McCarthy acuña el término "Inteligencia Artificial" en la conferencia de Dartmouth.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--ai)"></div>
+            <div class="timeline-year" style="color:var(--ai)">1997</div>
+            <div class="timeline-title">Deep Blue vence a Kasparov</div>
+            <div class="timeline-text">La IA de IBM derrota al campeón mundial de ajedrez, un hito histórico.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--ai)"></div>
+            <div class="timeline-year" style="color:var(--ai)">2017</div>
+            <div class="timeline-title">Transformers & Atención</div>
+            <div class="timeline-text">Google publica "Attention is All You Need", la arquitectura que lo cambió todo.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--ai)"></div>
+            <div class="timeline-year" style="color:var(--ai)">2022–24</div>
+            <div class="timeline-title">Era generativa</div>
+            <div class="timeline-text">ChatGPT, DALL-E, Claude y Gemini democratizan la IA para millones de personas.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <!-- Neural network viz -->
+      <div class="panel panel-ai reveal">
+        <h3>🔮 Red neuronal en vivo</h3>
+        <canvas id="neural-canvas" height="220"></canvas>
+        <div style="margin-top:1rem">
+          <div class="slider-label"><span>Capas ocultas</span><span id="layers-val">3</span></div>
+          <input type="range" class="slider-ai" id="layers" min="1" max="6" value="3" step="1">
+        </div>
+        <div style="margin-top:0.8rem">
+          <div class="slider-label"><span>Neuronas por capa</span><span id="neurons-val">5</span></div>
+          <input type="range" class="slider-ai" id="neurons" min="2" max="8" value="5" step="1">
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem">
+        <div class="info-card card-ai reveal">
+          <span class="info-card-icon">🤖</span>
+          <h4>IA Generativa</h4>
+          <p>Modelos como GPT-4, Claude y Gemini generan texto, código e imágenes con calidad humana.</p>
+        </div>
+        <div class="info-card card-ai reveal">
+          <span class="info-card-icon">👁️</span>
+          <h4>Visión Computacional</h4>
+          <p>Sistemas que identifican objetos, emociones y escenas en tiempo real con precisión sobrehumana.</p>
+        </div>
+        <div class="info-card card-ai reveal">
+          <span class="info-card-icon">🎯</span>
+          <h4>Aprendizaje Reforzado</h4>
+          <p>Agentes que aprenden a través de experiencia y recompensas, dominando desde juegos hasta cirugía.</p>
+        </div>
+        <div class="info-card card-ai reveal">
+          <span class="info-card-icon">🧬</span>
+          <h4>IA en Biología</h4>
+          <p>AlphaFold predice estructuras de proteínas, acelerando el descubrimiento de medicamentos en décadas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- VR SECTION -->
+<section id="vr">
+<div class="section">
+  <div class="section-header reveal">
+    <div class="section-tag vr-tag">02 — Realidad Virtual & Aumentada</div>
+    <h2 class="section-title">Mundos que no existen, experiencias que sí</h2>
+    <p class="section-desc">La realidad virtual y aumentada están disolviendo la frontera entre lo físico y lo digital, creando nuevas dimensiones de experiencia humana.</p>
+  </div>
+
+  <div class="vr-layout">
+    <div>
+      <!-- VR immersion panel -->
+      <div class="panel panel-vr reveal">
+        <h3>🥽 Configurador de inmersión VR</h3>
+        
+        <div class="slider-group">
+          <div class="slider-label"><span>Resolución (PPD)</span><span id="ppd-val">25 PPD</span></div>
+          <input type="range" class="slider-vr" id="ppd" min="10" max="60" value="25" step="1">
+          <div class="meter-bar"><div class="meter-fill" id="ppd-bar" style="width:37%;background:var(--vr)"></div></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label"><span>Campo de visión</span><span id="fov-val">110°</span></div>
+          <input type="range" class="slider-vr" id="fov" min="60" max="210" value="110" step="5">
+          <div class="meter-bar"><div class="meter-fill" id="fov-bar" style="width:50%;background:var(--vr)"></div></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label"><span>Tasa de refresco</span><span id="hz-val">90 Hz</span></div>
+          <input type="range" class="slider-vr" id="hz" min="60" max="144" value="90" step="12">
+          <div class="meter-bar"><div class="meter-fill" id="hz-bar" style="width:36%;background:var(--vr)"></div></div>
+        </div>
+
+        <div class="result-box" id="vr-result">
+          <span class="result-val" style="color:var(--vr)" id="vr-score">Inmersión Buena</span>
+          <span style="font-size:0.8rem">Nivel de experiencia</span>
+          <p style="margin-top:0.5rem;font-size:0.78rem" id="vr-desc">Configuración similar a Meta Quest 3. Adecuada para la mayoría de aplicaciones.</p>
+        </div>
+      </div>
+
+      <!-- Toggles -->
+      <div class="panel panel-vr reveal" style="margin-top:1.5rem">
+        <h3>⚙️ Capacidades del headset</h3>
+        <div class="toggle-row">
+          <span class="toggle-label">Seguimiento ocular (Eye Tracking)</span>
+          <label class="toggle"><input type="checkbox" checked id="eye-track"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-label">Passthrough a color</span>
+          <label class="toggle"><input type="checkbox" id="passthrough"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-label">Haptics de manos</span>
+          <label class="toggle"><input type="checkbox" checked id="haptics"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-label">IA integrada en visor</span>
+          <label class="toggle"><input type="checkbox" id="ai-vr"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+        </div>
+        <div class="result-box" style="margin-top:1rem;font-size:0.82rem" id="toggle-result">
+          Configuración: <b style="color:var(--vr)">2 capacidades activas</b>. Experiencia estándar para uso casual.
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <canvas id="vr-canvas" height="300"></canvas>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:1.5rem">
+        <div class="info-card card-vr reveal">
+          <span class="info-card-icon">🏥</span>
+          <h4>Medicina</h4>
+          <p>Cirugías simuladas y terapia de exposición para fobias.</p>
+        </div>
+        <div class="info-card card-vr reveal">
+          <span class="info-card-icon">🎓</span>
+          <h4>Educación</h4>
+          <p>Clases inmersivas donde visitas el interior de una célula.</p>
+        </div>
+        <div class="info-card card-vr reveal">
+          <span class="info-card-icon">🏗️</span>
+          <h4>Arquitectura</h4>
+          <p>Recorres edificios antes de construirlos en escala real.</p>
+        </div>
+        <div class="info-card card-vr reveal">
+          <span class="info-card-icon">🎮</span>
+          <h4>Entretenimiento</h4>
+          <p>Experiencias de juego y cine de presencia total.</p>
+        </div>
+        <div class="info-card card-vr reveal">
+          <span class="info-card-icon">🏭</span>
+          <h4>Manufactura</h4>
+          <p>Entrenamiento de trabajadores en entornos de riesgo simulados.</p>
+        </div>
+        <div class="info-card card-vr reveal">
+          <span class="info-card-icon">🌐</span>
+          <h4>Metaverso</h4>
+          <p>Espacios sociales y laborales digitales persistentes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- QUANTUM SECTION -->
+<section id="qc">
+<div class="section">
+  <div class="section-header reveal">
+    <div class="section-tag qc-tag">03 — Computación Cuántica</div>
+    <h2 class="section-title">Calcular lo incalculable</h2>
+    <p class="section-desc">Los ordenadores cuánticos explotan la superposición y el entrelazamiento para resolver problemas que tardarían milenios en computadoras clásicas.</p>
+  </div>
+
+  <div class="ai-grid">
+    <div>
+      <div class="panel panel-qc reveal">
+        <h3>⚛️ Comparador cuántico vs clásico</h3>
+        
+        <div class="slider-group">
+          <div class="slider-label"><span>Número de qubits</span><span id="qubits-val">10</span></div>
+          <input type="range" class="slider-qc" id="qubits" min="1" max="100" value="10" step="1">
+          <div class="meter-bar"><div class="meter-fill" id="qubits-bar" style="width:10%;background:var(--qc)"></div></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label"><span>Tasa de error (%)</span><span id="error-val">1.0%</span></div>
+          <input type="range" class="slider-qc" id="error-rate" min="0" max="10" value="1" step="0.5">
+          <div class="meter-bar"><div class="meter-fill" id="error-bar" style="width:10%;background:var(--qc)"></div></div>
+        </div>
+
+        <div class="result-box">
+          <span class="result-val" style="color:var(--qc)" id="quantum-states">1,024</span>
+          <span style="font-size:0.8rem">Estados cuánticos simultáneos (2ⁿ)</span>
+          <p style="margin-top:0.5rem;font-size:0.78rem" id="quantum-desc">Computadora clásica equivalente necesitaría miles de bits para representar este espacio de estados.</p>
+        </div>
+
+        <div class="comparison-wrap">
+          <div class="comp-row">
+            <div class="comp-label">Superposición</div>
+            <div class="comp-bar-wrap"><div class="comp-bar" id="sup-bar" style="background:var(--qc);width:0%"></div></div>
+            <div class="comp-val" style="color:var(--qc)" id="sup-val">—</div>
+          </div>
+          <div class="comp-row">
+            <div class="comp-label">Entrelazamiento</div>
+            <div class="comp-bar-wrap"><div class="comp-bar" id="ent-bar" style="background:var(--qc);width:0%"></div></div>
+            <div class="comp-val" style="color:var(--qc)" id="ent-val">—</div>
+          </div>
+          <div class="comp-row">
+            <div class="comp-label">Velocidad relativa</div>
+            <div class="comp-bar-wrap"><div class="comp-bar" id="spd-bar" style="background:var(--qc);width:0%"></div></div>
+            <div class="comp-val" style="color:var(--qc)" id="spd-val">—</div>
+          </div>
+          <div class="comp-row">
+            <div class="comp-label">Fiabilidad</div>
+            <div class="comp-bar-wrap"><div class="comp-bar" id="rel-bar" style="background:rgba(255,255,255,0.3);width:0%"></div></div>
+            <div class="comp-val" style="color:var(--muted)" id="rel-val">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <canvas id="quantum-canvas" height="260"></canvas>
+
+      <div style="margin-top:1.5rem">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('q-apps','q1')">Aplicaciones</button>
+          <button class="tab-btn" onclick="switchTab('q-apps','q2')">Empresas</button>
+          <button class="tab-btn" onclick="switchTab('q-apps','q3')">Desafíos</button>
+        </div>
+
+        <div id="q-apps">
+          <div class="tab-content active" id="q1">
+            <ul class="feature-list">
+              <li class="feature-item"><div class="feature-dot dot-qc"></div>Criptografía post-cuántica: romper RSA en minutos con suficientes qubits libres de errores.</li>
+              <li class="feature-item"><div class="feature-dot dot-qc"></div>Optimización logística: rutas de millones de variables resueltas en segundos.</li>
+              <li class="feature-item"><div class="feature-dot dot-qc"></div>Descubrimiento de fármacos: simulación molecular exacta de compuestos nunca sintetizados.</li>
+              <li class="feature-item"><div class="feature-dot dot-qc"></div>Predicción climática: modelos atmosféricos de escala planetaria en tiempo real.</li>
+              <li class="feature-item"><div class="feature-dot dot-qc"></div>Machine learning cuántico: entrenamiento exponencialmente más rápido de redes neuronales.</li>
+            </ul>
+          </div>
+          <div class="tab-content" id="q2">
+            <ul class="feature-list">
+              <li class="feature-item"><div class="feature-dot dot-qc"></div><b style="color:var(--text)">IBM</b> — Eagle de 127 qubits, Condor de 1,121 qubits (2023). Road map hacia 100,000 qubits.</li>
+              <li class="feature-item"><div class="feature-dot dot-qc"></div><b style="color:var(--text)">Google</b> — Willow (2024): resuelve un cálculo en 5 min que tomaría 10 septillones de años clásicamente.</li>
+              <li class="feature-item"><div class="feature-dot dot-qc"></div><b style="color:var(--text)">IonQ</b> — Qubits iónicos con alta fidelidad. Cotiza en NYSE como primera empresa cuántica pública.</li>
+              <li class="feature-item"><div class="feature-dot dot-qc"></div><b style="color:var(--text)">Microsoft</b> — Qubits topológicos. Azure Quantum acceso en la nube.</li>
+            </ul>
+          </div>
+          <div class="tab-content" id="q3">
+            <ul class="feature-list">
+              <li class="feature-item"><div class="feature-dot dot-qc"></div>Decoherencia: los qubits pierden su estado cuántico en microsegundos si no se aíslan.</li>
+              <li class="feature-item"><div class="feature-dot dot-qc"></div>Corrección de errores: se necesitan ~1,000 qubits físicos por qubit lógico libre de errores.</li>
+              <li class="feature-item"><div class="feature-dot dot-qc"></div>Temperatura: operan cerca del cero absoluto (-273°C), costosa infraestructura.</li>
+              <li class="feature-item"><div class="feature-dot dot-qc"></div>Programación: requiere nuevos paradigmas; no es una "PC más rápida".</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ROBOTICS SECTION -->
+<section id="rb">
+<div class="section">
+  <div class="section-header reveal">
+    <div class="section-tag rb-tag">04 — Robótica Avanzada</div>
+    <h2 class="section-title">Máquinas que se mueven, aprenden y actúan</h2>
+    <p class="section-desc">La convergencia de IA, sensores avanzados y actuadores precisos está creando robots capaces de operar con autonomía sin precedentes.</p>
+  </div>
+
+  <div class="vr-layout">
+    <div>
+      <div class="panel panel-rb reveal">
+        <h3>🦾 Parámetros del robot</h3>
+        
+        <div class="slider-group">
+          <div class="slider-label"><span>Grados de libertad (DOF)</span><span id="dof-val">6 DOF</span></div>
+          <input type="range" class="slider-rb" id="dof" min="1" max="12" value="6" step="1">
+          <div class="meter-bar"><div class="meter-fill" id="dof-bar" style="width:50%;background:var(--rb)"></div></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label"><span>Autonomía de IA</span><span id="auto-val">60%</span></div>
+          <input type="range" class="slider-rb" id="autonomy" min="0" max="100" value="60" step="5">
+          <div class="meter-bar"><div class="meter-fill" id="auto-bar" style="width:60%;background:var(--rb)"></div></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label"><span>Precisión (mm)</span><span id="prec-val">0.5 mm</span></div>
+          <input type="range" class="slider-rb" id="precision" min="1" max="20" value="10" step="1">
+          <div class="meter-bar"><div class="meter-fill" id="prec-bar" style="width:50%;background:var(--rb)"></div></div>
+        </div>
+
+        <div class="result-box">
+          <span class="result-val" style="color:var(--rb)" id="rb-type">Robot Industrial</span>
+          <span style="font-size:0.8rem">Clasificación del sistema</span>
+          <p style="margin-top:0.5rem;font-size:0.78rem" id="rb-desc">Apto para manufactura de precisión. Requiere supervisión humana mínima.</p>
+        </div>
+      </div>
+
+      <div class="counter-grid reveal">
+        <div class="counter-item" style="border-color:rgba(255,77,77,0.2)">
+          <div class="counter-num" style="color:var(--rb)" data-target="35" data-suffix="%">0%</div>
+          <div class="counter-desc">Trabajos automatizables</div>
+        </div>
+        <div class="counter-item" style="border-color:rgba(255,77,77,0.2)">
+          <div class="counter-num" style="color:var(--rb)" data-target="97" data-suffix="M">0M</div>
+          <div class="counter-desc">Nuevos trabajos en IA/Robótica</div>
+        </div>
+        <div class="counter-item" style="border-color:rgba(255,77,77,0.2)">
+          <div class="counter-num" style="color:var(--rb)" data-target="0.05" data-suffix="mm" data-decimals="2">0mm</div>
+          <div class="counter-desc">Precisión robótica quirúrgica</div>
+        </div>
+        <div class="counter-item" style="border-color:rgba(255,77,77,0.2)">
+          <div class="counter-num" style="color:var(--rb)" data-target="200" data-suffix="x">0x</div>
+          <div class="counter-desc">Velocidad vs trabajador humano</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <canvas id="robot-canvas" height="300"></canvas>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem">
+        <div class="info-card card-rb reveal">
+          <span class="info-card-icon">🤖</span>
+          <h4>Robots humanoides</h4>
+          <p>Atlas (Boston Dynamics), Figure-01 y Optimus realizan tareas en entornos diseñados para humanos.</p>
+        </div>
+        <div class="info-card card-rb reveal">
+          <span class="info-card-icon">🔬</span>
+          <h4>Microbótica</h4>
+          <p>Nanorrobots que navegan el torrente sanguíneo para administrar fármacos directamente en tumores.</p>
+        </div>
+        <div class="info-card card-rb reveal">
+          <span class="info-card-icon">🚗</span>
+          <h4>Vehículos autónomos</h4>
+          <p>Waymo, Tesla FSD y robo-taxis operando en ciudades reales sin conductor humano.</p>
+        </div>
+        <div class="info-card card-rb reveal">
+          <span class="info-card-icon">🌱</span>
+          <h4>Agrorobótica</h4>
+          <p>Drones y robots que plantan, monitorean y cosechan con precisión milimétrica usando visión IA.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>TECHFUTURE — Exploración interactiva de tecnologías emergentes &nbsp;|&nbsp; 2025</p>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
+(function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(animRing);
+})();
+
+// SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => { if(e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i*80); } });
+}, { threshold: 0.1 });
+reveals.forEach(el => revObs.observe(el));
+
+// TIMELINE REVEAL
+const tlItems = document.querySelectorAll('.timeline-item');
+const tlObs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => { if(e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i*150); } });
+}, { threshold: 0.1 });
+tlItems.forEach(el => tlObs.observe(el));
+
+// COUNTER ANIMATION
+function animateCounter(el) {
+  const target = parseFloat(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const decimals = parseInt(el.dataset.decimals || 0);
+  const duration = 1800;
+  const start = performance.now();
+  (function tick(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const val = target * eased;
+    el.textContent = (decimals ? val.toFixed(decimals) : Math.round(val).toLocaleString()) + suffix;
+    if(progress < 1) requestAnimationFrame(tick);
+  })(start);
+}
+const statNums = document.querySelectorAll('[data-target]');
+const countObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { animateCounter(e.target); countObs.unobserve(e.target); } });
+}, { threshold: 0.5 });
+statNums.forEach(el => countObs.observe(el));
+
+// AI SLIDER LOGIC
+const paramsSlider = document.getElementById('params');
+const dataSlider = document.getElementById('data-size');
+const epochsSlider = document.getElementById('epochs');
+function updateAI() {
+  const p = +paramsSlider.value, d = +dataSlider.value, e = +epochsSlider.value;
+  document.getElementById('params-val').textContent = p < 10 ? p+'B' : p < 70 ? Math.round(p/10)*10+'B' : '100B+';
+  document.getElementById('data-val').textContent = d < 20 ? d*10+'GB' : d < 60 ? Math.round(d/2)*10+'GB' : Math.round(d*5)+'TB';
+  document.getElementById('epochs-val').textContent = e;
+  document.getElementById('params-bar').style.width = p+'%';
+  document.getElementById('data-bar').style.width = d+'%';
+  document.getElementById('epochs-bar').style.width = (e/50*100)+'%';
+  const acc = Math.min(99.2, 40 + p*0.3 + d*0.25 + e*0.3 + Math.random()*2).toFixed(1);
+  document.getElementById('ai-accuracy').textContent = acc+'%';
+  let desc = 'Modelo pequeño, apto para tareas de clasificación básica.';
+  if(p>30&&d>40&&e>15) desc='Modelo avanzado. Comparable a GPT-3.5. Excelente para generación de texto.';
+  else if(p>60&&d>60&&e>25) desc='Modelo de escala masiva. Capacidades emergentes de razonamiento complejo.';
+  else if(p>10) desc='Modelo mediano. Bueno para Q&A, resumen y tareas de NLP.';
+  document.getElementById('ai-desc').textContent = desc;
+}
+paramsSlider.addEventListener('input', updateAI);
+dataSlider.addEventListener('input', updateAI);
+epochsSlider.addEventListener('input', updateAI);
+
+// NEURAL NETWORK CANVAS
+const neuralCanvas = document.getElementById('neural-canvas');
+const nCtx = neuralCanvas.getContext('2d');
+let neuralLayers = 3, neuralNeurons = 5;
+function drawNeural() {
+  const W = neuralCanvas.offsetWidth, H = 220;
+  neuralCanvas.width = W * devicePixelRatio; neuralCanvas.height = H * devicePixelRatio;
+  neuralCanvas.style.width = W+'px'; neuralCanvas.style.height = H+'px';
+  nCtx.scale(devicePixelRatio, devicePixelRatio);
+  nCtx.clearRect(0,0,W,H);
+  const inN = 3, outN = 2;
+  const allLayers = [inN, ...Array(neuralLayers).fill(neuralNeurons), outN];
+  const totalLayers = allLayers.length;
+  const xStep = W / (totalLayers + 1);
+  const positions = allLayers.map((n,li) => {
+    const x = xStep * (li+1);
+    return Array.from({length:n}, (_,ni) => ({x, y: H/2 + (ni - (n-1)/2) * Math.min(28, H/(n+1))}));
+  });
+  // Connections
+  positions.forEach((layer, li) => {
+    if(li === positions.length-1) return;
+    layer.forEach(from => {
+      positions[li+1].forEach(to => {
+        nCtx.beginPath();
+        nCtx.moveTo(from.x, from.y);
+        nCtx.lineTo(to.x, to.y);
+        nCtx.strokeStyle = 'rgba(0,255,178,0.08)';
+        nCtx.lineWidth = 0.7;
+        nCtx.stroke();
+      });
+    });
+  });
+  // Nodes
+  positions.forEach((layer, li) => {
+    layer.forEach(pos => {
+      const isIn = li===0, isOut = li===positions.length-1;
+      nCtx.beginPath();
+      nCtx.arc(pos.x, pos.y, 6, 0, Math.PI*2);
+      nCtx.fillStyle = isIn ? 'rgba(0,255,178,0.8)' : isOut ? 'rgba(255,107,255,0.8)' : 'rgba(0,255,178,0.4)';
+      nCtx.shadowColor = isIn ? '#00FFB2' : isOut ? '#FF6BFF' : '#00FFB2';
+      nCtx.shadowBlur = 8;
+      nCtx.fill();
+      nCtx.shadowBlur = 0;
+    });
+  });
+}
+document.getElementById('layers').addEventListener('input', function() {
+  neuralLayers = +this.value;
+  document.getElementById('layers-val').textContent = neuralLayers;
+  drawNeural();
+});
+document.getElementById('neurons').addEventListener('input', function() {
+  neuralNeurons = +this.value;
+  document.getElementById('neurons-val').textContent = neuralNeurons;
+  drawNeural();
+});
+window.addEventListener('resize', drawNeural);
+setTimeout(drawNeural, 100);
+
+// VR SLIDERS
+const ppdSlider = document.getElementById('ppd');
+const fovSlider = document.getElementById('fov');
+const hzSlider = document.getElementById('hz');
+function updateVR() {
+  const p = +ppdSlider.value, f = +fovSlider.value, h = +hzSlider.value;
+  document.getElementById('ppd-val').textContent = p+' PPD';
+  document.getElementById('fov-val').textContent = f+'°';
+  document.getElementById('hz-val').textContent = h+' Hz';
+  document.getElementById('ppd-bar').style.width = (p/60*100)+'%';
+  document.getElementById('fov-bar').style.width = ((f-60)/150*100)+'%';
+  document.getElementById('hz-bar').style.width = ((h-60)/84*100)+'%';
+  const score = Math.round((p/60*33)+(( f-60)/150*33)+((h-60)/84*34));
+  let level, desc;
+  if(score < 30) { level='Básica'; desc='Similar a primeros headsets. Puede causar fatiga visual rápidamente.'; }
+  else if(score < 55) { level='Buena'; desc='Configuración similar a Meta Quest 3. Adecuada para la mayoría de aplicaciones.'; }
+  else if(score < 78) { level='Excelente'; desc='Nivel Pro/PCVR. Experiencia muy cercana a la realidad. Ideal para simulación.'; }
+  else { level='Máxima'; desc='Supera la agudeza visual humana. El futuro del XR: "Retina Display" para VR.'; }
+  document.getElementById('vr-score').textContent = 'Inmersión '+level;
+  document.getElementById('vr-desc').textContent = desc;
+}
+ppdSlider.addEventListener('input', updateVR);
+fovSlider.addEventListener('input', updateVR);
+hzSlider.addEventListener('input', updateVR);
+
+// VR TOGGLES
+const toggleIds = ['eye-track','passthrough','haptics','ai-vr'];
+const toggleDesc = [
+  ['Solo passivethrouth monoi','Seguimiento ocular activo + foveated rendering'],
+  ['Sin AR','Realidad mixta habilitada'],
+  ['Sin retroalimentación táctil','Retroalimentación háptica de manos activada'],
+  ['IA externa vía cable','IA on-device en el visor']
+];
+function updateToggles() {
+  const active = toggleIds.filter(id => document.getElementById(id).checked).length;
+  document.getElementById('toggle-result').innerHTML = `Configuración: <b style="color:var(--vr)">${active} capacidades activas</b>. ${active < 2 ? 'Experiencia básica.' : active < 4 ? 'Experiencia avanzada para usuarios entusiastas.' : 'Configuración premium del futuro próximo.'}`;
+}
+toggleIds.forEach(id => document.getElementById(id).addEventListener('change', updateToggles));
+
+// VR CANVAS - animated rings
+const vrCanvas = document.getElementById('vr-canvas');
+const vCtx = vrCanvas.getContext('2d');
+let vrAngle = 0;
+function drawVR() {
+  const W = vrCanvas.offsetWidth, H = 300;
+  vrCanvas.width = W * devicePixelRatio; vrCanvas.height = H * devicePixelRatio;
+  vrCanvas.style.width = W+'px'; vrCanvas.style.height = H+'px';
+  vCtx.scale(devicePixelRatio, devicePixelRatio);
+  vCtx.clearRect(0,0,W,H);
+  const cx = W/2, cy = H/2;
+  // Rings
+  for(let i = 0; i < 5; i++) {
+    const r = 30 + i*28;
+    const alpha = 0.15 - i*0.025;
+    vCtx.beginPath();
+    vCtx.ellipse(cx, cy, r*2.2, r*0.7, vrAngle + i*0.3, 0, Math.PI*2);
+    vCtx.strokeStyle = `rgba(255,107,255,${alpha+0.05})`;
+    vCtx.lineWidth = 1.5;
+    vCtx.stroke();
+  }
+  // Center glow
+  const grad = vCtx.createRadialGradient(cx,cy,0,cx,cy,80);
+  grad.addColorStop(0,'rgba(255,107,255,0.3)');
+  grad.addColorStop(1,'rgba(255,107,255,0)');
+  vCtx.beginPath();
+  vCtx.arc(cx,cy,80,0,Math.PI*2);
+  vCtx.fillStyle = grad;
+  vCtx.fill();
+  // Visor shape
+  vCtx.beginPath();
+  vCtx.roundRect(cx-70, cy-22, 140, 44, 22);
+  vCtx.fillStyle = 'rgba(255,107,255,0.12)';
+  vCtx.strokeStyle = 'rgba(255,107,255,0.5)';
+  vCtx.lineWidth = 1.5;
+  vCtx.fill();
+  vCtx.stroke();
+  // Eye lenses
+  [-30,30].forEach(ox => {
+    vCtx.beginPath();
+    vCtx.ellipse(cx+ox, cy, 18, 16, 0, 0, Math.PI*2);
+    vCtx.strokeStyle = 'rgba(255,107,255,0.7)';
+    vCtx.lineWidth = 1;
+    vCtx.stroke();
+  });
+  // Particles
+  for(let p = 0; p < 20; p++) {
+    const angle = (vrAngle*2 + p/20*Math.PI*2);
+    const dist = 90 + Math.sin(vrAngle*3+p)*20;
+    vCtx.beginPath();
+    vCtx.arc(cx+Math.cos(angle)*dist, cy+Math.sin(angle)*dist*0.4, 2, 0, Math.PI*2);
+    vCtx.fillStyle = `rgba(255,107,255,${0.2+Math.sin(vrAngle+p)*0.2})`;
+    vCtx.fill();
+  }
+  vrAngle += 0.008;
+  requestAnimationFrame(drawVR);
+}
+setTimeout(() => { vrCanvas.width = vrCanvas.offsetWidth; drawVR(); }, 200);
+
+// QUANTUM SLIDERS
+const qubitsSlider = document.getElementById('qubits');
+const errorSlider = document.getElementById('error-rate');
+function updateQuantum() {
+  const q = +qubitsSlider.value, err = +errorSlider.value;
+  document.getElementById('qubits-val').textContent = q;
+  document.getElementById('error-val').textContent = err.toFixed(1)+'%';
+  document.getElementById('qubits-bar').style.width = q+'%';
+  document.getElementById('error-bar').style.width = (err/10*100)+'%';
+  const states = Math.pow(2, Math.min(q, 53));
+  document.getElementById('quantum-states').textContent = q <= 30 ? (Math.pow(2,q)).toLocaleString() : '> 10²⁰';
+  const supPct = Math.min(98, q*1.5 + 10);
+  const entPct = Math.min(95, q*1.2 + 5);
+  const spdPct = Math.min(99, q*2);
+  const relPct = Math.max(5, 95 - err*15 - q*0.3);
+  document.getElementById('sup-bar').style.width = supPct+'%';
+  document.getElementById('ent-bar').style.width = entPct+'%';
+  document.getElementById('spd-bar').style.width = spdPct+'%';
+  document.getElementById('rel-bar').style.width = relPct+'%';
+  document.getElementById('sup-val').textContent = Math.round(supPct)+'%';
+  document.getElementById('ent-val').textContent = Math.round(entPct)+'%';
+  document.getElementById('spd-val').textContent = Math.round(spdPct)+'%';
+  document.getElementById('rel-val').textContent = Math.round(relPct)+'%';
+  let desc = 'NISQ básico. Útil para demostraciones y algoritmos simples.';
+  if(q > 20 && err < 3) desc='Sistema cuántico funcional. Ventaja cuántica en problemas específicos demostrable.';
+  if(q > 50 && err < 1) desc='Computadora cuántica de tolerancia a fallos parcial. Ruptura de cifrado RSA-512 posible.';
+  if(q > 80 && err < 0.5) desc='Sistema cuántico tolerante a fallos. Supremacía cuántica práctica alcanzada.';
+  document.getElementById('quantum-desc').textContent = desc;
+}
+qubitsSlider.addEventListener('input', updateQuantum);
+errorSlider.addEventListener('input', updateQuantum);
+setTimeout(updateQuantum, 100);
+
+// QUANTUM CANVAS
+const qCanvas = document.getElementById('quantum-canvas');
+const qCtx = qCanvas.getContext('2d');
+let qAngle = 0;
+function drawQuantum() {
+  const W = qCanvas.offsetWidth, H = 260;
+  qCanvas.width = W * devicePixelRatio; qCanvas.height = H * devicePixelRatio;
+  qCanvas.style.width = W+'px'; qCanvas.style.height = H+'px';
+  qCtx.scale(devicePixelRatio, devicePixelRatio);
+  qCtx.clearRect(0,0,W,H);
+  const cx = W/2, cy = H/2;
+  // Bloch sphere
+  const r = 80;
+  // Sphere outline
+  qCtx.beginPath();
+  qCtx.arc(cx,cy,r,0,Math.PI*2);
+  qCtx.strokeStyle='rgba(255,214,0,0.2)';
+  qCtx.lineWidth=1;
+  qCtx.stroke();
+  // Equator
+  qCtx.beginPath();
+  qCtx.ellipse(cx,cy,r,r*0.3,0,0,Math.PI*2);
+  qCtx.stroke();
+  // Axes
+  qCtx.beginPath();qCtx.moveTo(cx,cy-r);qCtx.lineTo(cx,cy+r);
+  qCtx.strokeStyle='rgba(255,214,0,0.15)';qCtx.stroke();
+  qCtx.beginPath();qCtx.moveTo(cx-r,cy);qCtx.lineTo(cx+r,cy);qCtx.stroke();
+  // State vector
+  const phi = qAngle*1.5, theta = Math.PI/3 + Math.sin(qAngle*0.7)*0.4;
+  const vx = cx + r*Math.sin(theta)*Math.cos(phi);
+  const vy = cy - r*Math.cos(theta);
+  qCtx.beginPath();
+  qCtx.moveTo(cx,cy);
+  qCtx.lineTo(vx,vy);
+  qCtx.strokeStyle='rgba(255,214,0,0.9)';
+  qCtx.lineWidth=2;
+  qCtx.stroke();
+  qCtx.beginPath();
+  qCtx.arc(vx,vy,5,0,Math.PI*2);
+  qCtx.fillStyle='#FFD600';
+  qCtx.shadowColor='#FFD600';
+  qCtx.shadowBlur=12;
+  qCtx.fill();
+  qCtx.shadowBlur=0;
+  // Labels
+  qCtx.fillStyle='rgba(255,214,0,0.6)';
+  qCtx.font='12px DM Sans';
+  qCtx.textAlign='center';
+  qCtx.fillText('|0⟩',cx,cy-r-8);
+  qCtx.fillText('|1⟩',cx,cy+r+16);
+  // Second qubit entangled
+  const cx2 = cx+200;
+  if(cx2+r < W) {
+    const phi2 = -phi, theta2 = Math.PI - theta;
+    const vx2 = cx2 + r*Math.sin(theta2)*Math.cos(phi2);
+    const vy2 = cy - r*Math.cos(theta2);
+    qCtx.beginPath();qCtx.arc(cx2,cy,r,0,Math.PI*2);
+    qCtx.strokeStyle='rgba(255,214,0,0.15)';qCtx.lineWidth=1;qCtx.stroke();
+    qCtx.beginPath();qCtx.ellipse(cx2,cy,r,r*0.3,0,0,Math.PI*2);qCtx.stroke();
+    qCtx.beginPath();qCtx.moveTo(cx2,cy-r);qCtx.lineTo(cx2,cy+r);qCtx.stroke();
+    qCtx.beginPath();qCtx.moveTo(cx2-r,cy);qCtx.lineTo(cx2+r,cy);qCtx.stroke();
+    qCtx.beginPath();qCtx.moveTo(cx2,cy);qCtx.lineTo(vx2,vy2);
+    qCtx.strokeStyle='rgba(255,214,0,0.9)';qCtx.lineWidth=2;qCtx.stroke();
+    qCtx.beginPath();qCtx.arc(vx2,vy2,5,0,Math.PI*2);
+    qCtx.fillStyle='#FFD600';qCtx.shadowColor='#FFD600';qCtx.shadowBlur=12;qCtx.fill();qCtx.shadowBlur=0;
+    qCtx.fillStyle='rgba(255,214,0,0.6)';qCtx.fillText('|0⟩',cx2,cy-r-8);qCtx.fillText('|1⟩',cx2,cy+r+16);
+    // Entanglement line
+    qCtx.beginPath();qCtx.setLineDash([4,4]);
+    qCtx.moveTo(cx+r,cy);qCtx.lineTo(cx2-r,cy);
+    qCtx.strokeStyle='rgba(255,214,0,0.2)';qCtx.lineWidth=1;qCtx.stroke();
+    qCtx.setLineDash([]);
+    qCtx.fillStyle='rgba(255,214,0,0.4)';qCtx.font='10px DM Sans';
+    qCtx.fillText('entrelazados',cx+(cx2-cx)/2,cy-8);
+  }
+  qAngle += 0.015;
+  requestAnimationFrame(drawQuantum);
+}
+setTimeout(() => { qCanvas.width = qCanvas.offsetWidth; drawQuantum(); }, 300);
+
+// TABS
+function switchTab(groupId, activeId) {
+  const group = document.getElementById(groupId);
+  group.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById(activeId).classList.add('active');
+  const tabIdx = activeId.slice(-1);
+  group.parentElement.querySelectorAll('.tab-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i === parseInt(tabIdx)-1);
+  });
+}
+
+// ROBOTICS SLIDERS
+const dofSlider = document.getElementById('dof');
+const autoSlider = document.getElementById('autonomy');
+const precSlider = document.getElementById('precision');
+function updateRobot() {
+  const d = +dofSlider.value, a = +autoSlider.value, p = +precSlider.value;
+  const precMM = (21-p)*0.05;
+  document.getElementById('dof-val').textContent = d+' DOF';
+  document.getElementById('auto-val').textContent = a+'%';
+  document.getElementById('prec-val').textContent = precMM.toFixed(2)+' mm';
+  document.getElementById('dof-bar').style.width = (d/12*100)+'%';
+  document.getElementById('auto-bar').style.width = a+'%';
+  document.getElementById('prec-bar').style.width = (p/20*100)+'%';
+  let type, desc;
+  if(d<=3&&a<40) { type='Brazo Simple'; desc='Tarea repetitiva única. Soldadura o pick-and-place en línea de ensamblaje.'; }
+  else if(d<=6&&a<70) { type='Robot Industrial'; desc='Apto para manufactura de precisión. Requiere supervisión humana mínima.'; }
+  else if(d>6&&a>=70&&precMM<0.3) { type='Robot Quirúrgico'; desc='Precisión milimétrica bajo IA. Comparable a Da Vinci Surgical System.'; }
+  else if(a>=85&&d>=8) { type='Robot Autónomo'; desc='Autonomía casi total. Capaz de navegar y tomar decisiones en entornos no estructurados.'; }
+  else { type='Cobot Colaborativo'; desc='Trabaja junto a humanos de forma segura con detección de presencia y fuerza adaptativa.'; }
+  document.getElementById('rb-type').textContent = type;
+  document.getElementById('rb-desc').textContent = desc;
+}
+dofSlider.addEventListener('input', updateRobot);
+autoSlider.addEventListener('input', updateRobot);
+precSlider.addEventListener('input', updateRobot);
+setTimeout(updateRobot, 100);
+
+// ROBOT CANVAS
+const rbCanvas = document.getElementById('robot-canvas');
+const rbCtx = rbCanvas.getContext('2d');
+let rbAngle = 0;
+function drawRobot() {
+  const W = rbCanvas.offsetWidth, H = 300;
+  rbCanvas.width = W * devicePixelRatio; rbCanvas.height = H * devicePixelRatio;
+  rbCanvas.style.width = W+'px'; rbCanvas.style.height = H+'px';
+  rbCtx.scale(devicePixelRatio, devicePixelRatio);
+  rbCtx.clearRect(0,0,W,H);
+  const cx = W/2, cy = H*0.6;
+  // Grid floor
+  rbCtx.strokeStyle='rgba(255,77,77,0.07)';
+  rbCtx.lineWidth=1;
+  for(let i=-5;i<6;i++) {
+    const x = cx+i*30, perspective=0.5;
+    rbCtx.beginPath();rbCtx.moveTo(x,cy);rbCtx.lineTo(cx+i*30*0.3,cy+60);rbCtx.stroke();
+  }
+  for(let j=0;j<4;j++) {
+    const y=cy+j*20, w=W*(0.2+j*0.12);
+    rbCtx.beginPath();rbCtx.moveTo(cx-w/2,y);rbCtx.lineTo(cx+w/2,y);rbCtx.stroke();
+  }
+  // Robot arm
+  const arm1Angle = -Math.PI/3 + Math.sin(rbAngle)*0.4;
+  const arm2Angle = Math.PI/4 + Math.sin(rbAngle*1.3)*0.5;
+  const L1=80, L2=65;
+  const j1x=cx, j1y=cy;
+  const j2x = j1x+Math.cos(arm1Angle)*L1;
+  const j2y = j1y+Math.sin(arm1Angle)*L1;
+  const j3x = j2x+Math.cos(arm1Angle+arm2Angle)*L2;
+  const j3y = j2y+Math.sin(arm1Angle+arm2Angle)*L2;
+  // Base
+  rbCtx.beginPath();
+  rbCtx.roundRect(cx-20,cy,40,20,4);
+  rbCtx.fillStyle='rgba(255,77,77,0.3)';
+  rbCtx.strokeStyle='rgba(255,77,77,0.7)';
+  rbCtx.lineWidth=1.5;
+  rbCtx.fill();rbCtx.stroke();
+  // Arm segments
+  [[j1x,j1y,j2x,j2y],[j2x,j2y,j3x,j3y]].forEach(([x1,y1,x2,y2]) => {
+    rbCtx.beginPath();rbCtx.moveTo(x1,y1);rbCtx.lineTo(x2,y2);
+    rbCtx.strokeStyle='rgba(255,77,77,0.8)';rbCtx.lineWidth=8;rbCtx.lineCap='round';rbCtx.stroke();
+    rbCtx.strokeStyle='rgba(255,100,100,0.3)';rbCtx.lineWidth=12;rbCtx.stroke();
+  });
+  // Joints
+  [j1x,j2x,j3x].forEach((x,i) => {
+    const y=[j1y,j2y,j3y][i];
+    rbCtx.beginPath();rbCtx.arc(x,y,7,0,Math.PI*2);
+    rbCtx.fillStyle='rgba(255,77,77,0.9)';
+    rbCtx.shadowColor='#FF4D4D';rbCtx.shadowBlur=10;
+    rbCtx.fill();rbCtx.shadowBlur=0;
+  });
+  // End effector spark
+  if(Math.random()>0.7) {
+    rbCtx.beginPath();rbCtx.arc(j3x,j3y,3,0,Math.PI*2);
+    rbCtx.fillStyle='#FFD600';rbCtx.shadowColor='#FFD600';rbCtx.shadowBlur=15;rbCtx.fill();rbCtx.shadowBlur=0;
+  }
+  // Data readouts
+  rbCtx.fillStyle='rgba(255,77,77,0.5)';rbCtx.font='10px DM Sans';rbCtx.textAlign='left';
+  rbCtx.fillText('DOF: '+dofSlider.value, 12, 20);
+  rbCtx.fillText('AUTO: '+autoSlider.value+'%', 12, 34);
+  rbCtx.fillText('PREC: '+((21-precSlider.value)*0.05).toFixed(2)+'mm', 12, 48);
+  rbAngle += 0.02;
+  requestAnimationFrame(drawRobot);
+}
+setTimeout(() => { rbCanvas.width = rbCanvas.offsetWidth; drawRobot(); }, 400);
+
+// ANIMATE comparison bars on scroll
+const compBars = document.querySelectorAll('.comp-bar');
+const compObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { updateQuantum(); compObs.disconnect(); } });
+}, { threshold: 0.5 });
+if(compBars.length) compObs.observe(compBars[0]);
+</script>
+</body>
+</html>
